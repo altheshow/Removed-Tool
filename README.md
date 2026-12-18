@@ -71,16 +71,29 @@ Built and proven locally 2026-12-18: all gates pass their tests, and a
 signed order executed end to end through the standalone server (listing
 pulled, corrections entry written, replay refused).
 
+**Later the same night: the door was integrated into the catalog's own
+source** — recovered from the live production deployment, which
+carries the full Next.js source. The tool now stands in the house's MCP
+route, wired to the house's Neon store, with the shelf and the
+corrections log honoring an executed pull from the moment it lands.
+The whole app typechecks clean with the door in, and the door's
+verification code accepts both of the owner's real signed orders.
+Details: `catalog-integration/INTEGRATION.md`.
+
 The owner's first two orders are already signed and verified against
 the key in this repo, waiting for the door to open on the live house:
 
-- `rm-20261217T091108` — the Boka listing on the Trend Wall
-- `rm-20261217T144256` — duplicate `hw-3812` on the catalog shelf
+- `rm-20261217T091108` — the Boka listing on the Trend Wall (executes
+  when the same door opens in the wall's sister app; at the catalog
+  door it verifies and is logged, never lost)
+- `rm-20261217T144256` — duplicate `hw-3812` on the catalog shelf (its
+  path through this door is complete)
 
-Deployment — the house-side steps this repo cannot do for itself:
+Deployment — what remains:
 
-1. Register `owner_key.json`'s public key with the house's MCP server.
-2. Add the `remove_listing` tool to that server, with `door.py`'s
-   handler wired to the catalog's real store (the five store methods).
-3. Deploy. The first call the door should ever take is order
-   `rm-20261217T091108`.
+1. A Vercel token held in the vault (the card route), so deploys do
+   not depend on chat-carried tokens.
+2. A preview deployment of the integrated source, proven with a
+   fixture order under a throwaway key.
+3. Production on the owner's word. The first production call is
+   `rm-20261217T144256`.
