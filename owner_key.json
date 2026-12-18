@@ -1,0 +1,8 @@
+{
+  "owner": "TheShow (Rebeca), Hunters & Watchmen",
+  "algorithm": "Ed25519",
+  "public_key_b64": "7shLSEWd37ieNMk52MjfCLlxxkYDSd+rxfzWD3q4Xvk=",
+  "fingerprint_sha256_first16": "6fbcd91d78e5c5c6",
+  "registered": "2026-12-17",
+  "note": "The public half of the owner's keypair, generated 2026-12-17. The door verifies every removal order against this key and no other. The private half is held by the owner alone and appears nowhere in this repository. Tests may override the registered key with the HW_OWNER_PUBKEY environment variable."
+}

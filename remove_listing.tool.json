@@ -1,0 +1,44 @@
+{
+    "description": "Remove one listing from the catalog or the Trend Wall on a signed owner order. Owner-only: the call must carry the owner's own words and a valid Ed25519 signature over the order. Execution pulls the listing and writes the pull into the public corrections log. One listing per order; one execution per order id.",
+    "inputSchema": {
+        "properties": {
+            "grounds": {
+                "description": "The evidence behind the order, in plain language.",
+                "type": "string"
+            },
+            "listing_id": {
+                "description": "The listing's id on its shelf, e.g. tw-amazonca-boka-ela-mint or hw-3812.",
+                "type": "string"
+            },
+            "order_id": {
+                "description": "The owner order's id, e.g. rm-20261217T091108. Executes at most once.",
+                "type": "string"
+            },
+            "owner_word": {
+                "description": "The owner's order, verbatim. Stored with the execution record.",
+                "type": "string"
+            },
+            "shelf": {
+                "enum": [
+                    "catalog",
+                    "wall"
+                ],
+                "type": "string"
+            },
+            "signature": {
+                "description": "Base64 Ed25519 signature over order_id + listing_id + owner_word, by the owner's registered key.",
+                "type": "string"
+            }
+        },
+        "required": [
+            "listing_id",
+            "shelf",
+            "order_id",
+            "owner_word",
+            "grounds",
+            "signature"
+        ],
+        "type": "object"
+    },
+    "name": "remove_listing"
+}
